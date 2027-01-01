@@ -92,7 +92,11 @@ In the order they will be asked:
    `UAGENT_DEPNAME=gpt-6-luna`, `OPENAI_API_KEY`). In llmcapa this model
    has tool_search evidence and Responses API support, so UAG's OpenAI
    route uses server-side tool search for it.
-2. Run environment: local Docker or Modal.
+2. ~~Run environment: local Docker or Modal.~~ Decided 2027-01-02:
+   Docker first, on the user's own machine, for the smoke run and the
+   10-task subset. Modal is revisited only when the full 113-task run is
+   planned (per-task limit is 3 hours, so a full local run is slow).
+   This VM has no Docker, so smoke runs happen on the user's machine.
 3. Trajectory scope for v0: minimal context counts only, or a full ATIF
    conversion of UAG's session record.
 4. UAG version pinning: exact PyPI version per recorded run (recommended
@@ -106,5 +110,5 @@ In the order they will be asked:
 The development VM used to build this repository has no Docker and no
 Modal account configured, so sandbox smoke runs cannot be verified there.
 Adapter logic that does not need a sandbox (install spec, allowlist,
-command construction) is unit-tested; end-to-end smoke runs happen on
-Docker or Modal.
+command construction) is unit-tested; end-to-end smoke runs happen with
+Docker on the user's machine (decided 2027-01-02).
