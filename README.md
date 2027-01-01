@@ -23,9 +23,10 @@ Most current coding-agent benchmarks share the Harbor task format. DeepSWE
 v1.1 runs through Pier, a Harbor fork that lets an installed agent declare an
 install recipe and a network allowlist so it can work in `allow_internet =
 false` tasks. Terminal-Bench and the SWE-bench datasets run through Harbor
-itself. So there is one UAG adapter core, with two thin entry points
-(`uag_bench.pier_agent` and `uag_bench.harbor_agent`) that only absorb the
-import-path and API differences between Pier and Harbor.
+itself. So there is one UAG adapter core with thin entry points that
+only absorb the import-path and API differences between the runners.
+The Pier entry point (`uag_bench.pier_agent`) exists; the Harbor entry
+point arrives with the first Harbor-native benchmark.
 
 UAG runs inside the sandbox in its non-interactive form:
 

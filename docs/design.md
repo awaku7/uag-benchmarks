@@ -71,10 +71,20 @@ run command) and each entry point translates it to its own framework.
   unless `UAGENT_ALLOW_BASH_EXEC=1` is set, and then an allowlist is
   required unless one is configured. The adapter sets the UAG environment
   explicitly for the sandbox instead of inheriting whatever the host had.
-- The sandbox gets a throwaway HOME and state directory. Long-term memory
-  and session features must not leak across tasks; how exactly to isolate
-  them (embedded mode, session store off, or a per-task state dir) is
-  settled in the adapter implementation and covered by a test.
+- The sandbox container is created fresh per task, so UAG's state under
+  the agent user's HOME cannot leak across tasks.
+- Token counts come from UAG itself: in non-interactive mode each LLM
+  round prints one `[USAGE] {"round":N,"prompt":N,"completion":M,
+  "total":T}` JSON line to stderr (verified in the UAG source). The
+  adapter captures stderr to `/logs/agent/uag.stderr.log` and sums the
+  lines in `populate_context_post_run`. Cost is estimated from list
+  prices (llmcapa catalog) because UAG does not report cost; the prompt
+  count includes cached tokens, so the estimate is an upper bound when
+  the provider discounts cache reads.
+- One UAG property the benchmark measures as-is: in allowlist mode,
+  `bash_exec` rejects multiline commands and shell substitution. The
+  adapter's allowlist covers the usual development executables, but it
+  cannot lift those structural limits.
 
 ## Network allowlist
 
@@ -116,10 +126,14 @@ In the order they will be asked:
    current candidates): deferred until the DeepSWE smoke run passes,
    by the one-at-a-time rule.
 
-## Known constraint
+## Known constraints
 
-The development VM used to build this repository has no Docker and no
-Modal account configured, so sandbox smoke runs cannot be verified there.
-Adapter logic that does not need a sandbox (install spec, allowlist,
-command construction) is unit-tested; end-to-end smoke runs happen with
-Docker on the user's machine (decided 2027-01-02).
+- The development VM used to build this repository has no Docker and no
+  Modal account configured, so sandbox smoke runs cannot be verified
+  there. Adapter logic that does not need a sandbox (install spec,
+  allowlist, command construction, usage parsing) is unit-tested;
+  end-to-end smoke runs happen with Docker on the user's machine
+  (decided 2027-01-02).
+- The commit safety net runs at the end of the agent's `run()`. If Pier
+  kills the run at the task's agent timeout, the net does not run and
+  uncommitted work at that point is not graded.
