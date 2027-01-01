@@ -17,7 +17,11 @@ The agent works in its own container and must commit its work. A
 `model.patch`, and only that patch is graded, in a fresh verifier
 container. Uncommitted changes score nothing.
 
-## Run procedure (planned)
+## Run procedure
+
+On Windows 11 (including Home), run everything inside WSL 2; see
+[docs/windows-wsl2.md](../../docs/windows-wsl2.md) for the setup.
+
 
 ```sh
 git clone https://github.com/datacurve-ai/deep-swe
