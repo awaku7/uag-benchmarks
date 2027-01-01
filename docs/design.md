@@ -39,7 +39,8 @@ Verified facts this design rests on (checked 2027-01-02).
   `exec_as_agent` / `exec_as_root`; `CLI_FLAGS` / `ENV_VARS` descriptors map
   `--agent-kwarg` values to flags and environment variables.
 - `populate_context_post_run(context)` fills token counts and cost after
-  the run. `SUPPORTS_ATIF = True` opts into writing an ATIF trajectory.
+  the run. `SUPPORTS_ATIF = True` opts into writing an ATIF trajectory
+  (kept off for v0 by decision, see Open decisions).
 - Custom agents are passed by import path:
   `pier run -p <tasks> --agent uag_bench.pier_agent:UagAgent ...`
   (Pier also accepts `--agent-import-path` in Harbor-compatible flows;
@@ -57,6 +58,8 @@ run command) and each entry point translates it to its own framework.
 
 ## UAG side
 
+- UAG is published on PyPI as the package `uag` (latest 0.8.54, checked
+  2027-01-02); the sandbox install is `pip install uag==<version>`.
 - Headless run: `uag -C <workdir> --non-interactive -M "<message>"` runs
   one injected message to completion and exits. `--inject-message-auto`
   starts auto-pilot instead (its value carries `--max-rounds N` or
@@ -97,8 +100,10 @@ In the order they will be asked:
    10-task subset. Modal is revisited only when the full 113-task run is
    planned (per-task limit is 3 hours, so a full local run is slow).
    This VM has no Docker, so smoke runs happen on the user's machine.
-3. Trajectory scope for v0: minimal context counts only, or a full ATIF
-   conversion of UAG's session record.
+3. ~~Trajectory scope for v0.~~ Decided 2027-01-02: minimal first.
+   `populate_context_post_run` reports token counts and cost only;
+   `SUPPORTS_ATIF` stays off. A full ATIF conversion of UAG's session
+   record is added only after the smoke run passes.
 4. UAG version pinning: exact PyPI version per recorded run (recommended
    for reproducibility) versus tracking the latest release.
 5. Run mode: single injected message versus auto-pilot with a round cap.
