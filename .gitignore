@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Benchmark run output (raw jobs stay local; only summaries go to results/)
+jobs/
+runs/
+*.trajectory.json
+
+# Secrets: provider keys are passed via the environment, never committed
+.env
+.env.*
+!.env.example

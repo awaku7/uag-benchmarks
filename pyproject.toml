@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uag-benchmarks"
+version = "0.1.0"
+description = "Benchmark adapters and recorded runs for UAG (Universal AI Gateway)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+# Pier is the runner for DeepSWE v1.1 (needs Pier newer than 0.3.0).
+# The Harbor entry point is imported lazily so Harbor stays optional
+# until a Harbor-native benchmark is added.
+dependencies = [
+    "datacurve-pier>=0.3.1,<0.4",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8,<9",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["uag_bench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
