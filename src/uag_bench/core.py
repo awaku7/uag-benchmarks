@@ -111,7 +111,11 @@ def install_steps(uag_version: str) -> list[tuple[str, str]]:
     root_run = (
         "if ! command -v python3 >/dev/null 2>&1"
         " || ! command -v pip3 >/dev/null 2>&1"
-        " || ! command -v git >/dev/null 2>&1; then"
+        " || ! command -v git >/dev/null 2>&1"
+        # Debian/Ubuntu split venv support into python3-venv: python3,
+        # pip3 and git can all be present while `python3 -m venv` still
+        # fails for lack of ensurepip. Probe for it explicitly.
+        " || ! python3 -c 'import ensurepip' >/dev/null 2>&1; then"
         " if command -v apt-get >/dev/null 2>&1; then"
         " apt-get update && apt-get install -y python3 python3-pip python3-venv git ca-certificates;"
         " elif command -v apk >/dev/null 2>&1; then"

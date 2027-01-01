@@ -68,16 +68,21 @@ repositories under your WSL home (not `/mnt/c/...`):
 
 ```sh
 sudo apt-get update && sudo apt-get install -y python3 python3-venv python3-pip git
-curl -LsSf https://astral.sh/uv/install.sh | sh
-uv tool install datacurve-pier
 
 git clone https://github.com/datacurve-ai/deep-swe
 git clone https://github.com/awaku7/uag-benchmarks
 cd uag-benchmarks
 python3 -m venv .venv && .venv/bin/pip install -e .
+. .venv/bin/activate
 
 export OPENAI_API_KEY=...   # your key; never commit it
 ```
+
+Installing this repository pulls Pier in as a dependency, and Pier
+imports the adapter into its own process, so `pier` must be the one
+from the activated `.venv`. A separately installed `pier` (for example
+via `uv tool install`) cannot import `uag_bench` and fails with a
+module-not-found error.
 
 ## 5. Smoke run
 

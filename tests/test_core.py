@@ -9,6 +9,15 @@ def test_install_steps_pin_the_uag_version():
     assert ".uag-venv" in steps[1][1]
 
 
+def test_install_steps_check_venv_support():
+    # python3-venv is a separate package on Debian/Ubuntu; without the
+    # ensurepip probe the root step would skip installing it and the
+    # agent step's `python3 -m venv` would fail.
+    root_run = core.install_steps("0.8.54")[0][1]
+    assert "ensurepip" in root_run
+    assert "python3-venv" in root_run
+
+
 def test_base_env_enables_bash_exec_with_allowlist():
     env = core.base_env()
     assert env["UAGENT_ALLOW_BASH_EXEC"] == "1"

@@ -25,8 +25,10 @@ On Windows 11 (including Home), run everything inside WSL 2; see
 
 ```sh
 git clone https://github.com/datacurve-ai/deep-swe
-uv tool install datacurve-pier
-pip install -e .   # this repository, so Pier can import the adapter
+python3 -m venv .venv && .venv/bin/pip install -e /path/to/uag-benchmarks
+. .venv/bin/activate   # Pier must run from this venv: it imports the
+                       # adapter in-process, and installing this
+                       # repository pulls Pier in as a dependency
 
 # Smoke: a single task
 pier run -p deep-swe/tasks/<task-id> \
