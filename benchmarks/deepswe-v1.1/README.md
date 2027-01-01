@@ -26,8 +26,8 @@ uv tool install datacurve-pier
 # Smoke: a single task
 pier run -p deep-swe/tasks/<task-id> \
   --agent uag_bench.pier_agent:UagAgent \
-  --ae UAGENT_PROVIDER=<provider> --ae UAGENT_DEPNAME=<model> \
-  --ae <PROVIDER_API_KEY>=...
+  --ae UAGENT_PROVIDER=openai --ae UAGENT_DEPNAME=gpt-6-luna \
+  --ae OPENAI_API_KEY=...
 
 # Subset: deterministic sample
 pier run -p deep-swe/tasks --agent uag_bench.pier_agent:UagAgent \
@@ -40,7 +40,13 @@ pier run -p deep-swe/tasks --agent uag_bench.pier_agent:UagAgent ...
 The exact agent flag spelling and kwargs are confirmed against
 `pier run --help` when the adapter lands.
 
+## Model
+
+Decided 2027-01-02: OpenAI direct, `gpt-6-luna`. The network allowlist
+for this configuration needs only `api.openai.com` for inference, plus
+PyPI for the install step.
+
 ## Status
 
-Adapter not implemented yet. Open decisions are listed in
+Adapter not implemented yet. Remaining open decisions are listed in
 [docs/design.md](../../docs/design.md).
