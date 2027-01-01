@@ -104,8 +104,11 @@ In the order they will be asked:
    `populate_context_post_run` reports token counts and cost only;
    `SUPPORTS_ATIF` stays off. A full ATIF conversion of UAG's session
    record is added only after the smoke run passes.
-4. UAG version pinning: exact PyPI version per recorded run (recommended
-   for reproducibility) versus tracking the latest release.
+4. ~~UAG version pinning.~~ Decided 2027-01-02: exact PyPI version per
+   recorded run. The adapter takes the version as a kwarg
+   (`uag_version`), defaulting to the current release (0.8.54 at the
+   time of the decision); bumping it is a deliberate change, and every
+   recorded result names the version it ran.
 5. Run mode: single injected message versus auto-pilot with a round cap.
 6. Order of later benchmarks (Terminal-Bench and SWE-bench are the
    current candidates).
