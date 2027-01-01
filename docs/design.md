@@ -61,10 +61,9 @@ run command) and each entry point translates it to its own framework.
 - UAG is published on PyPI as the package `uag` (latest 0.8.54, checked
   2027-01-02); the sandbox install is `pip install uag==<version>`.
 - Headless run: `uag -C <workdir> --non-interactive -M "<message>"` runs
-  one injected message to completion and exits. `--inject-message-auto`
-  starts auto-pilot instead (its value carries `--max-rounds N` or
-  `--infinite`). Which of the two fits a benchmark's step/time budget is
-  an open decision (see below).
+  one injected message to completion and exits. This is the run mode
+  chosen for the benchmarks (see Open decisions); `--inject-message-auto`
+  (auto-pilot) is not used.
 - Provider and model are server-side settings: `UAGENT_PROVIDER` and
   `UAGENT_DEPNAME`, plus the provider's own API key variable. There is no
   `UAGENT_MODEL` setting (nothing in UAG reads it).
@@ -109,9 +108,13 @@ In the order they will be asked:
    (`uag_version`), defaulting to the current release (0.8.54 at the
    time of the decision); bumping it is a deliberate change, and every
    recorded result names the version it ran.
-5. Run mode: single injected message versus auto-pilot with a round cap.
+5. ~~Run mode.~~ Decided 2027-01-02: a single injected message
+   (`--non-interactive -M`), measuring UAG as it is normally used.
+   Auto-pilot is revisited only if the smoke run shows UAG stopping
+   far too early.
 6. Order of later benchmarks (Terminal-Bench and SWE-bench are the
-   current candidates).
+   current candidates): deferred until the DeepSWE smoke run passes,
+   by the one-at-a-time rule.
 
 ## Known constraint
 
