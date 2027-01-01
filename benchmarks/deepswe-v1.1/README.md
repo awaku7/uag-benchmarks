@@ -22,23 +22,30 @@ container. Uncommitted changes score nothing.
 ```sh
 git clone https://github.com/datacurve-ai/deep-swe
 uv tool install datacurve-pier
+pip install -e .   # this repository, so Pier can import the adapter
 
 # Smoke: a single task
 pier run -p deep-swe/tasks/<task-id> \
-  --agent uag_bench.pier_agent:UagAgent \
-  --ae UAGENT_PROVIDER=openai --ae UAGENT_DEPNAME=gpt-6-luna \
+  --agent-import-path uag_bench.pier_agent:UagAgent \
+  --ak provider=openai --ak depname=gpt-6-luna --ak uag_version=0.8.54 \
   --ae OPENAI_API_KEY=...
 
 # Subset: deterministic sample
-pier run -p deep-swe/tasks --agent uag_bench.pier_agent:UagAgent \
-  --n-tasks 10 --sample-seed 0 ...
+pier run -p deep-swe/tasks \
+  --agent-import-path uag_bench.pier_agent:UagAgent \
+  --ak provider=openai --ak depname=gpt-6-luna --ak uag_version=0.8.54 \
+  --ae OPENAI_API_KEY=... \
+  --n-tasks 10 --sample-seed 0
 
 # Full: all 113 tasks (confirm cost and time first)
-pier run -p deep-swe/tasks --agent uag_bench.pier_agent:UagAgent ...
+pier run -p deep-swe/tasks \
+  --agent-import-path uag_bench.pier_agent:UagAgent \
+  --ak provider=openai --ak depname=gpt-6-luna --ak uag_version=0.8.54 \
+  --ae OPENAI_API_KEY=...
 ```
 
-The exact agent flag spelling and kwargs are confirmed against
-`pier run --help` when the adapter lands.
+Flag spellings were confirmed against `pier run --help` in
+datacurve-pier 0.3.1.
 
 ## Model
 
@@ -48,5 +55,6 @@ PyPI for the install step.
 
 ## Status
 
-Adapter not implemented yet. Remaining open decisions are listed in
-[docs/design.md](../../docs/design.md).
+The Pier adapter is implemented (`src/uag_bench/`) with unit tests.
+The smoke run itself is still outstanding: it needs Docker on the
+user's machine (the development VM has none).
