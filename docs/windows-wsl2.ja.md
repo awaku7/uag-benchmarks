@@ -82,7 +82,7 @@ cd uag-benchmarks
 python3 -m venv .venv && .venv/bin/pip install -e .
 . .venv/bin/activate
 
-export OPENAI_API_KEY=...   # 自分のキー。コミットしないこと
+export UAGENT_OPENAI_API_KEY=...   # 自分のキー。コミットしないこと
 ```
 
 このリポジトリを入れると依存として Pier も入ります。Pier は

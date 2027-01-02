@@ -36,20 +36,20 @@ python3 -m venv .venv && .venv/bin/pip install -e /path/to/uag-benchmarks
 pier run -p deep-swe/tasks/<task-id> \
   --agent-import-path uag_bench.pier_agent:UagAgent \
   --ak provider=openai --ak depname=gpt-6-luna --ak uag_version=0.8.54 \
-  --ae OPENAI_API_KEY=...
+  --ae UAGENT_OPENAI_API_KEY=...
 
 # 一部だけ: 決まった選び方で抜き出す
 pier run -p deep-swe/tasks \
   --agent-import-path uag_bench.pier_agent:UagAgent \
   --ak provider=openai --ak depname=gpt-6-luna --ak uag_version=0.8.54 \
-  --ae OPENAI_API_KEY=... \
+  --ae UAGENT_OPENAI_API_KEY=... \
   --n-tasks 10 --sample-seed 0
 
 # 全件: 113 件全部（先に費用と時間を確認すること）
 pier run -p deep-swe/tasks \
   --agent-import-path uag_bench.pier_agent:UagAgent \
   --ak provider=openai --ak depname=gpt-6-luna --ak uag_version=0.8.54 \
-  --ae OPENAI_API_KEY=...
+  --ae UAGENT_OPENAI_API_KEY=...
 ```
 
 オプションの書き方は datacurve-pier 0.3.1 の `pier run --help` で

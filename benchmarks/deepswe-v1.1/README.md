@@ -36,20 +36,20 @@ python3 -m venv .venv && .venv/bin/pip install -e /path/to/uag-benchmarks
 pier run -p deep-swe/tasks/<task-id> \
   --agent-import-path uag_bench.pier_agent:UagAgent \
   --ak provider=openai --ak depname=gpt-6-luna --ak uag_version=0.8.54 \
-  --ae OPENAI_API_KEY=...
+  --ae UAGENT_OPENAI_API_KEY=...
 
 # Subset: deterministic sample
 pier run -p deep-swe/tasks \
   --agent-import-path uag_bench.pier_agent:UagAgent \
   --ak provider=openai --ak depname=gpt-6-luna --ak uag_version=0.8.54 \
-  --ae OPENAI_API_KEY=... \
+  --ae UAGENT_OPENAI_API_KEY=... \
   --n-tasks 10 --sample-seed 0
 
 # Full: all 113 tasks (confirm cost and time first)
 pier run -p deep-swe/tasks \
   --agent-import-path uag_bench.pier_agent:UagAgent \
   --ak provider=openai --ak depname=gpt-6-luna --ak uag_version=0.8.54 \
-  --ae OPENAI_API_KEY=...
+  --ae UAGENT_OPENAI_API_KEY=...
 ```
 
 Flag spellings were confirmed against `pier run --help` in

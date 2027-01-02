@@ -77,7 +77,7 @@ cd uag-benchmarks
 python3 -m venv .venv && .venv/bin/pip install -e .
 . .venv/bin/activate
 
-export OPENAI_API_KEY=...   # your key; never commit it
+export UAGENT_OPENAI_API_KEY=...   # your key; never commit it
 ```
 
 Installing this repository pulls Pier in as a dependency, and Pier

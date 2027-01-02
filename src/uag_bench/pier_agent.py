@@ -4,7 +4,7 @@ Usage (from the repository root, after ``pip install -e .``)::
 
     pier run -p deep-swe/tasks/<task-id> \
       --agent-import-path uag_bench.pier_agent:UagAgent \
-      --ae OPENAI_API_KEY=... \
+      --ae UAGENT_OPENAI_API_KEY=... \
       --ak provider=openai --ak depname=gpt-6-luna --ak uag_version=0.8.54
 
 Configuration priority for provider and model, highest first:
