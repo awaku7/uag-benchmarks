@@ -101,7 +101,7 @@ In the order they will be asked:
 
 1. ~~First model and provider for the smoke run.~~ Decided 2027-01-02:
    OpenAI direct, `gpt-6-luna` (`UAGENT_PROVIDER=openai`,
-   `UAGENT_DEPNAME=gpt-6-luna`, `OPENAI_API_KEY`). In llmcapa this model
+   `UAGENT_DEPNAME=gpt-6-luna`, `UAGENT_OPENAI_API_KEY`). In llmcapa this model
    has tool_search evidence and Responses API support, so UAG's OpenAI
    route uses server-side tool search for it.
 2. ~~Run environment: local Docker or Modal.~~ Decided 2027-01-02:
