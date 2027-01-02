@@ -1,5 +1,7 @@
 # Running the smoke run on Windows 11 Home (WSL 2)
 
+Japanese version: [windows-wsl2.ja.md](windows-wsl2.ja.md).
+
 Windows 11 Home has no Hyper-V, but Docker Desktop's WSL 2 backend
 covers it, and every DeepSWE task is a Linux container, so Home is
 enough. Run Pier itself inside WSL 2 (Ubuntu), not in PowerShell: the

@@ -1,5 +1,7 @@
 # DeepSWE v1.1
 
+Japanese version: [README.ja.md](README.ja.md).
+
 Datacurve's contamination-free benchmark of 113 original, long-horizon
 software engineering tasks across 91 repositories and 5 languages
 (TypeScript, Go, Python, JavaScript, Rust).
